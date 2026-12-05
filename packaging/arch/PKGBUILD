@@ -1,4 +1,4 @@
-# Maintainer: Rao
+# Maintainer: Adrian Rao
 # Builds the package straight from this git checkout:
 #   cd packaging/arch && makepkg -si
 pkgname=facecam-vcam
@@ -6,7 +6,7 @@ pkgver=0.1.1
 pkgrel=1
 pkgdesc="Elgato Facecam / Facecam 4K as a browser-friendly virtual webcam (v4l2loopback) with a Wayland tray icon"
 arch=('x86_64' 'aarch64')
-url="https://github.com/ilrao/facecam-4k-elgato"
+url="https://github.com/Oarrrr/facecam-4k-elgato"
 license=('MIT')
 # v4l2loopback-dkms needs the headers of your kernel (linux-headers,
 # linux-zen-headers, linux-lts-headers, ...). install.sh adds them for you.

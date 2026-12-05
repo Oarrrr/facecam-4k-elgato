@@ -35,7 +35,7 @@ soporte, las estructuras V4L2 se pueden comprobar al compilar y el binario no ti
 ## Instalación
 
 ```bash
-git clone https://github.com/ilrao/facecam-4k-elgato.git
+git clone https://github.com/Oarrrr/facecam-4k-elgato.git
 cd facecam-4k-elgato
 ./install.sh
 ```
