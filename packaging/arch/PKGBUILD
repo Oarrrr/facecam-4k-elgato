@@ -1,0 +1,57 @@
+# Maintainer: Adrian Rao
+# Builds the package straight from this git checkout:
+#   cd packaging/arch && makepkg -si
+pkgname=facecam-vcam
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="Elgato Facecam / Facecam 4K as a browser-friendly virtual webcam (v4l2loopback) with a Wayland tray icon"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Oarrrr/facecam-4k-elgato"
+license=('MIT')
+# v4l2loopback-dkms needs the headers of your kernel (linux-headers,
+# linux-zen-headers, linux-lts-headers, ...). install.sh adds them for you.
+depends=('ffmpeg' 'v4l2loopback-dkms' 'gcc-libs' 'glibc')
+makedepends=('cargo')
+optdepends=(
+  'polkit: "Reiniciar dispositivo virtual" desde la bandeja (requiere un agente polkit)'
+  'v4l-utils: diagnóstico manual con v4l2-ctl'
+  'gnome-shell-extension-appindicator: ícono en la bandeja de GNOME'
+  'waybar: bandeja / módulo de estado en Hyprland, sway, niri, river'
+  'xdg-utils: abrir log y configuración desde el menú'
+)
+install=facecam-vcam.install
+
+_root="$(realpath "${startdir}/../..")"
+
+prepare() {
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --manifest-path "${_root}/Cargo.toml" \
+    --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR="${srcdir}/target"
+  cargo build --frozen --release --manifest-path "${_root}/Cargo.toml"
+}
+
+check() {
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR="${srcdir}/target"
+  cargo test --frozen --release --manifest-path "${_root}/Cargo.toml"
+}
+
+package() {
+  local p="${_root}/packaging"
+  install -Dm755 "${srcdir}/target/release/facecam-vcam" "${pkgdir}/usr/bin/facecam-vcam"
+  install -Dm755 "${p}/polkit/reload-v4l2loopback" "${pkgdir}/usr/lib/facecam-vcam/reload-v4l2loopback"
+  install -Dm644 "${p}/polkit/org.facecam-vcam.reload-v4l2loopback.policy" \
+    "${pkgdir}/usr/share/polkit-1/actions/org.facecam-vcam.reload-v4l2loopback.policy"
+  install -Dm644 "${p}/modprobe/facecam-vcam.conf" "${pkgdir}/usr/lib/modprobe.d/facecam-vcam.conf"
+  install -Dm644 "${p}/modprobe/facecam-vcam-load.conf" "${pkgdir}/usr/lib/modules-load.d/facecam-vcam.conf"
+  install -Dm644 "${p}/systemd/facecam-vcam.service" "${pkgdir}/usr/lib/systemd/user/facecam-vcam.service"
+  install -Dm644 "${p}/desktop/facecam-vcam.desktop" "${pkgdir}/usr/share/applications/facecam-vcam.desktop"
+  install -Dm644 "${p}/waybar/config.jsonc" "${pkgdir}/usr/share/doc/facecam-vcam/waybar.jsonc"
+  install -Dm644 "${_root}/README.md" "${pkgdir}/usr/share/doc/facecam-vcam/README.md"
+  install -Dm644 "${_root}/LICENSE" "${pkgdir}/usr/share/licenses/facecam-vcam/LICENSE"
+}

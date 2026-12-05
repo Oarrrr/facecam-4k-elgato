@@ -1,0 +1,11 @@
+#!/bin/sh
+# Recreate the v4l2loopback device(s) with the options from modprobe.d.
+# Runs as root through pkexec (see org.facecam-vcam.reload-v4l2loopback.policy).
+set -eu
+if [ -d /sys/module/v4l2loopback ]; then
+    if ! modprobe -r v4l2loopback 2>/dev/null; then
+        echo "v4l2loopback está en uso: cerrá las apps que usan la cámara virtual y reintentá" >&2
+        exit 1
+    fi
+fi
+exec modprobe v4l2loopback

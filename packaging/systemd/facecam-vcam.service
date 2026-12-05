@@ -1,0 +1,18 @@
+[Unit]
+Description=Elgato Facecam virtual webcam (v4l2loopback) with tray icon
+Documentation=https://github.com/Oarrrr/facecam-4k-elgato
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/facecam-vcam run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+# SIGTERM goes to facecam-vcam only, which stops ffmpeg gracefully itself.
+KillMode=mixed
+TimeoutStopSec=10
+
+[Install]
+WantedBy=graphical-session.target

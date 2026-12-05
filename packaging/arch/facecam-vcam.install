@@ -1,0 +1,25 @@
+_msg() {
+  cat <<'MSG'
+==> facecam-vcam
+    1. Cargá el módulo ahora (después se carga solo en cada arranque):
+         sudo modprobe v4l2loopback
+       Si ya estaba cargado con otras opciones:
+         sudo modprobe -r v4l2loopback && sudo modprobe v4l2loopback
+    2. Activá el servicio de usuario (SIN sudo):
+         systemctl --user enable --now facecam-vcam.service
+       En Hyprland/sway sin uwsm agregá en tu config:  exec-once = facecam-vcam
+    3. Diagnóstico:  facecam-vcam doctor
+MSG
+}
+
+post_install() {
+  _msg
+}
+
+post_upgrade() {
+  echo "==> facecam-vcam: reiniciá el servicio:  systemctl --user restart facecam-vcam.service"
+}
+
+pre_remove() {
+  echo "==> facecam-vcam: desactivá el servicio:  systemctl --user disable --now facecam-vcam.service"
+}

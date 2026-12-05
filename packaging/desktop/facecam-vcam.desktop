@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Facecam VirtualCam
+GenericName=Virtual webcam
+Comment=Elgato Facecam como cámara virtual para el navegador, Zoom y OBS
+Exec=facecam-vcam run
+Icon=camera-web
+Terminal=false
+Categories=AudioVideo;Video;Utility;
+Keywords=webcam;camera;elgato;facecam;v4l2loopback;virtual;
+StartupNotify=false
