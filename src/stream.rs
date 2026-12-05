@@ -39,7 +39,10 @@ pub fn ffmpeg_args(cfg: &Config, plan: &Plan) -> Vec<String> {
     let mut push = |xs: &[&str]| a.extend(xs.iter().map(|s| s.to_string()));
     push(&["-hide_banner", "-nostdin", "-loglevel", &cfg.ffmpeg.loglevel]);
     // Input: the physical camera.
-    push(&["-f", "v4l2", "-thread_queue_size", "512", "-use_wallclock_as_timestamps", "1"]);
+    // No -thread_queue_size here: recent ffmpeg (Arch ships 7.x/8.x) rejects it
+    // as an input option ("cannot be applied to input url"). Add it through
+    // [ffmpeg] extra_input_args if your build accepts it.
+    push(&["-f", "v4l2", "-use_wallclock_as_timestamps", "1"]);
     push(&["-input_format", &plan.input_format]);
     push(&["-framerate", &plan.fps.to_string()]);
     push(&["-video_size", &format!("{}x{}", plan.width, plan.height)]);
@@ -201,6 +204,8 @@ mod tests {
         assert!(a.contains(&"scale=1920:1080:flags=bicubic".to_string()));
         let fmt = a.iter().position(|x| x == "-input_format").unwrap();
         assert!(fmt < i && a[fmt + 1] == "nv12");
+        // Rejected as an input option by current ffmpeg releases.
+        assert!(!a.iter().any(|x| x == "-thread_queue_size"));
     }
 
     #[test]

@@ -2,7 +2,7 @@
 # Builds the package straight from this git checkout:
 #   cd packaging/arch && makepkg -si
 pkgname=facecam-vcam
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Elgato Facecam / Facecam 4K as a browser-friendly virtual webcam (v4l2loopback) with a Wayland tray icon"
 arch=('x86_64' 'aarch64')

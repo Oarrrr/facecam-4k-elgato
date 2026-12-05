@@ -1,6 +1,6 @@
 [package]
 name = "facecam-vcam"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.82"
 description = "Elgato Facecam / Facecam 4K → v4l2loopback virtual webcam with a StatusNotifierItem tray, built for Arch Linux on Wayland"
