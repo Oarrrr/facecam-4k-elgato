@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>facecam-vcam</vendor>
+  <action id="org.facecam-vcam.reload-v4l2loopback">
+    <description>Recreate the virtual camera device</description>
+    <description xml:lang="es">Recrear el dispositivo de cámara virtual</description>
+    <message>Authentication is required to reload the v4l2loopback kernel module</message>
+    <message xml:lang="es">Se requiere autenticación para recargar el módulo v4l2loopback</message>
+    <icon_name>camera-web</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/facecam-vcam/reload-v4l2loopback</annotate>
+  </action>
+</policyconfig>

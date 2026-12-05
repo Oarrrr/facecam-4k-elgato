@@ -1,0 +1,29 @@
+// Add "custom/facecam" to modules-left/center/right in ~/.config/waybar/config.jsonc
+// (the regular "tray" module also shows the icon with its full menu).
+{
+  "custom/facecam": {
+    "exec": "facecam-vcam waybar",
+    "return-type": "json",
+    "interval": 3,
+    "format": "{icon} {}",
+    "format-icons": {
+      "streaming": "●",
+      "starting": "◌",
+      "reloading": "◌",
+      "stopped": "○",
+      "no-camera": "○",
+      "waiting-camera": "◌",
+      "no-loopback": "✕",
+      "error": "✕",
+      "offline": ""
+    },
+    "on-click": "facecam-vcam toggle",
+    "on-click-right": "facecam-vcam reload-loopback"
+  }
+}
+
+/* ~/.config/waybar/style.css
+#custom-facecam.streaming { color: #43a047; }
+#custom-facecam.error, #custom-facecam.no-loopback { color: #e53935; }
+#custom-facecam.starting, #custom-facecam.waiting-camera { color: #f5b300; }
+*/
